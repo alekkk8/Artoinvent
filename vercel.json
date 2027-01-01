@@ -42,9 +42,9 @@
     "APP_PACKAGES_CACHE": "/tmp/packages.php",
     "APP_CONFIG_CACHE": "/tmp/config.php",
     "APP_ROUTES_CACHE": "/tmp/routes.php",
+    "APP_EVENTS_CACHE": "/tmp/events.php",
     "SESSION_DRIVER": "cookie",
-    "CACHE_STORE": "database",
-    "MYSQL_ATTR_SSL_CA": "/etc/ssl/certs/ca-certificates.crt",
+    "CACHE_STORE": "array",
     "ARTOINVENT_WHATSAPP_NUMBER": "6281329743621"
   }
 }
