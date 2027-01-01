@@ -1,0 +1,35 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
+@source '../js/**/*.js';
+
+@theme {
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-serif: 'Lora', ui-serif, Georgia, serif;
+
+    --color-arto-cream: #f7f7f0;
+    --color-arto-forest: #123f30;
+    --color-arto-green: #164b39;
+    --color-arto-ink: #193d30;
+    --color-arto-muted: #5f7065;
+    --color-arto-gold: #d9c595;
+    --color-arto-gold-dark: #8a713f;
+    --color-arto-sage: #e9efe6;
+    --color-arto-canvas: #edf1e8;
+    --color-arto-border: #d8e2d5;
+    --color-arto-danger: #a3473d;
+}
+
+@layer base {
+    body {
+        background-color: #f7f7f0;
+        color: #193d30;
+        font-family: var(--font-sans);
+    }
+
+    h1, h2, h3, .font-serif {
+        font-family: var(--font-serif);
+    }
+}
