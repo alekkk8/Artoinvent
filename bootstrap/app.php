@@ -16,18 +16,6 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->redirectUsersTo(fn (Request $request) => route('admin.produk.index'));
     })
     ->withExceptions(function (Exceptions $exceptions): void {
-        $exceptions->render(function (\Throwable $e, Request $request) {
-            if ($request->query('diag') === '1') {
-                return response(
-                    'ERROR: '.get_class($e)."\nMSG: ".$e->getMessage()."\nAT: ".$e->getFile().':'.$e->getLine(),
-                    500,
-                    ['Content-Type' => 'text/plain; charset=utf-8']
-                );
-            }
-
-            return null;
-        });
-
         $exceptions->shouldRenderJsonWhen(
             fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
         );
