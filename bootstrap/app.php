@@ -16,14 +16,16 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->redirectUsersTo(fn (Request $request) => route('admin.produk.index'));
     })
     ->withExceptions(function (Exceptions $exceptions): void {
-        $exceptions->report(function (\Throwable $e): void {
-            error_log(sprintf(
-                'ARTOINVENT_ERR: %s | %s @ %s:%d',
-                $e::class,
-                str_replace(["\r", "\n"], ' ', $e->getMessage()),
-                $e->getFile(),
-                $e->getLine()
-            ));
+        $exceptions->render(function (\Throwable $e, Request $request) {
+            if ($request->query('diag') === '1') {
+                return response(
+                    "ERROR: {$e::class}\nMSG: {$e->getMessage()}\nAT: {$e->getFile()}:{$e->getLine()}",
+                    500,
+                    ['Content-Type' => 'text/plain; charset=utf-8']
+                );
+            }
+
+            return null;
         });
 
         $exceptions->shouldRenderJsonWhen(
