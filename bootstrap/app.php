@@ -19,7 +19,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $exceptions->render(function (\Throwable $e, Request $request) {
             if ($request->query('diag') === '1') {
                 return response(
-                    "ERROR: {$e::class}\nMSG: {$e->getMessage()}\nAT: {$e->getFile()}:{$e->getLine()}",
+                    'ERROR: '.get_class($e)."\nMSG: ".$e->getMessage()."\nAT: ".$e->getFile().':'.$e->getLine(),
                     500,
                     ['Content-Type' => 'text/plain; charset=utf-8']
                 );
