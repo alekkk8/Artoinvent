@@ -154,6 +154,14 @@
                         @endforeach
                     </div>
                 </div>
+
+                <button
+                    type="button"
+                    id="btn-terapkan-perubahan"
+                    class="mt-6 h-[38px] w-full cursor-pointer rounded-[5px] bg-[#164b39] text-[12px] font-semibold text-white transition hover:bg-[#123f30]"
+                >
+                    Terapkan perubahan
+                </button>
             </aside>
 
             {{-- Area Pratinjau 2D --}}
